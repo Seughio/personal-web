@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容详情 - 个人小收集屋</title>
+  <script>
+    if (localStorage.getItem("personal-collection-theme") === "dark") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <p class="eyebrow">内容详情</p>
+        <div class="detail-actions">
+          <a class="back-link" href="index.html?restoreScroll=1">← 返回首页</a>
+          <a id="back-category-link" class="back-link" href="category.html">返回分类</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page detail-page">
+    <aside class="detail-sidebar" aria-label="分类目录">
+      <h2 id="detail-menu-title">分类目录</h2>
+      <nav id="detail-menu" class="detail-menu"></nav>
+    </aside>
+
+    <article id="detail-content" class="detail-card">
+      <h1 id="detail-title">正在读取内容</h1>
+    </article>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const currentId = params.get("id");
+    const currentItem = recentItems.find(function(item) {
+      return item.id === currentId;
+    });
+
+    const detailTitle = document.querySelector("#detail-title");
+    const detailContent = document.querySelector("#detail-content");
+    const detailMenuTitle = document.querySelector("#detail-menu-title");
+    const detailMenu = document.querySelector("#detail-menu");
+    const backCategoryLink = document.querySelector("#back-category-link");
+    const categoryKeyMap = {
+      "项目": "project",
+      "文章": "article",
+      "随记": "note",
+      "摄影": "photo",
+      "游记": "travel",
+      "书评": "book"
+    };
+
+    function createTagHtml(tags) {
+      return tags.map(function(tag) {
+        return `<span class="tag">${tag}</span>`;
+      }).join("");
+    }
+
+    function createParagraphHtml(content) {
+      return content.split("\n\n").map(function(paragraph) {
+        return `<p>${paragraph}</p>`;
+      }).join("");
+    }
+
+    function createNavLink(item, label) {
+      if (!item) {
+        return `<span class="detail-nav-placeholder"></span>`;
+      }
+
+      return `
+        <a class="detail-nav-link" href="detail.html?id=${item.id}">
+          <span>${label}</span>
+          <strong>${item.title}</strong>
+        </a>
+      `;
+    }
+
+    function renderDetailMenu(items) {
+      if (!items || items.length === 0) {
+        detailMenu.innerHTML = `<p class="empty-message">没有可显示的目录。</p>`;
+        return;
+      }
+
+      detailMenu.innerHTML = items.map(function(item) {
+        const activeClass = item.id === currentId ? " active" : "";
+
+        return `
+          <a class="detail-menu-link${activeClass}" href="detail.html?id=${item.id}">
+            <span>${item.type}</span>
+            <strong>${item.title}</strong>
+          </a>
+        `;
+      }).join("");
+    }
+
+    if (!currentItem) {
+      detailTitle.textContent = "内容不存在";
+      backCategoryLink.style.display = "none";
+      renderDetailMenu(recentItems);
+      detailContent.innerHTML = `
+        <h1 id="detail-title">内容不存在</h1>
+        <p class="empty-message">没有找到对应的内容，请返回首页重新选择。</p>
+      `;
+    } else {
+      const sameTypeItems = recentItems.filter(function(item) {
+        return item.type === currentItem.type;
+      });
+      const currentIndex = sameTypeItems.findIndex(function(item) {
+        return item.id === currentId;
+      });
+      const previousItem = sameTypeItems[currentIndex - 1];
+      const nextItem = sameTypeItems[currentIndex + 1];
+
+      document.title = currentItem.title + " - 个人小收集屋";
+      detailMenuTitle.textContent = currentItem.type + "目录";
+      backCategoryLink.href = "category.html?type=" + categoryKeyMap[currentItem.type];
+      backCategoryLink.textContent = "返回" + currentItem.type;
+      renderDetailMenu(sameTypeItems);
+      detailContent.innerHTML = `
+        <h1 id="detail-title">${currentItem.title}</h1>
+        <div class="content-meta">
+          <span class="type">${currentItem.type}</span>
+          <time datetime="${currentItem.date}">${currentItem.date}</time>
+        </div>
+        <div class="tag-list detail-tags">
+          ${createTagHtml(currentItem.tags)}
+        </div>
+        <div class="detail-body">
+          ${createParagraphHtml(currentItem.content)}
+        </div>
+        <nav class="detail-nav" aria-label="上一篇和下一篇">
+          ${createNavLink(previousItem, "上一篇")}
+          ${createNavLink(nextItem, "下一篇")}
+        </nav>
+      `;
+    }
+  </script>
+</body>
+</html>

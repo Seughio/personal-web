@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类 - 个人小收集屋</title>
+  <script>
+    if (localStorage.getItem("personal-collection-theme") === "dark") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page category-page">
+    <section class="category-hero">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">分类房间</p>
+          <h1 id="category-title">分类</h1>
+          <p id="category-intro" class="intro">这里收纳这个分类下的全部内容。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="category-layout">
+      <aside class="category-sidebar">
+        <a class="back-link" href="index.html">← 返回首页</a>
+        <h2>分类目录</h2>
+        <nav id="category-menu" class="category-menu" aria-label="分类目录"></nav>
+      </aside>
+
+      <section class="category-main">
+      <div class="search-area">
+        <label class="search-label" for="category-search">搜索当前分类</label>
+        <input
+          id="category-search"
+          class="search-input"
+          type="search"
+          placeholder="输入标题、摘要或标签"
+        >
+      </div>
+
+      <div id="category-list" class="content-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="category.js"></script>
+</body>
+</html>

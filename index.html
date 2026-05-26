@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人小收集屋</title>
+  <script>
+    if (localStorage.getItem("personal-collection-theme") === "dark") {
+      document.documentElement.classList.add("dark-mode");
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <p class="eyebrow">本地个人资料馆</p>
+        <button id="theme-toggle" class="theme-toggle" type="button">深色模式</button>
+      </div>
+      <h1>个人小收集屋</h1>
+      <p class="intro">收纳项目、文章、随记、摄影、游记和书评，给自己留一间安静的小屋。</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="section">
+      <div class="section-title">
+        <h2>分类入口</h2>
+        <p>进入不同房间查看收藏。</p>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card" href="category.html?type=project">
+          <span class="category-icon">01</span>
+          <h3>项目</h3>
+          <p>记录作品、练习和正在推进的想法。</p>
+        </a>
+        <a class="category-card" href="category.html?type=article">
+          <span class="category-icon">02</span>
+          <h3>文章</h3>
+          <p>保存长一点的思考、整理和输出。</p>
+        </a>
+        <a class="category-card" href="category.html?type=note">
+          <span class="category-icon">03</span>
+          <h3>随记</h3>
+          <p>放下日常片段、灵感和短句。</p>
+        </a>
+        <a class="category-card" href="category.html?type=photo">
+          <span class="category-icon">04</span>
+          <h3>摄影</h3>
+          <p>整理照片、地点、光线和画面记忆。</p>
+        </a>
+        <a class="category-card" href="category.html?type=travel">
+          <span class="category-icon">05</span>
+          <h3>游记</h3>
+          <p>归档路线、城市、风景和路上的细节。</p>
+        </a>
+        <a class="category-card" href="category.html?type=book">
+          <span class="category-icon">06</span>
+          <h3>书评</h3>
+          <p>记录读过的书、摘记和读后想法。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>最近放入</h2>
+        <p>最新收进小屋里的内容。</p>
+      </div>
+
+      <div id="recent-list" class="content-list"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
